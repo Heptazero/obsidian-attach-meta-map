@@ -1,0 +1,319 @@
+{
+  "common": {
+    "confirm": "确认",
+    "cancel": "取消",
+    "close": "关闭"
+  },
+  "commands": {
+    "openPair": "成对打开：分屏左右显示，附件在左、笔记在右（没有就创建）",
+    "refreshMetadata": "重新抽取元数据（逐行对比选择）",
+    "unbindSource": "解绑当前资源",
+    "openRelationsPanel": "打开资源关系面板",
+    "backfill": "给所有组补齐缺失的笔记",
+    "organizeActiveNoteAttachments": "按规则整理当前笔记的附件",
+    "processActiveAttachment": "处理当前附件",
+    "organizeNoteAttachments": "整理此笔记的附件…",
+    "organizeAttachment": "处理此附件…",
+    "organizeFolder": "整理此文件夹…",
+    "organizeFolderRecursive": "整理此文件夹及子文件夹…"
+  },
+  "notices": {
+    "noGroup": "「${file}」不属于任何映射组。",
+    "noAttachment": "找不到「${file}」对应的附件。",
+    "noNote": "「${group}」这一组关闭了建笔记，没有可刷新的属性。",
+    "noteReady": "笔记已就绪：${note}",
+    "noteBlocked": "「${file}」的目标路径已被另一篇笔记占用。",
+    "auxiliaryMatched": "「${file}」按附属文件规则匹配到「${note}」，已搬进它的文件夹。",
+    "auxiliaryUnmatched": "「${file}」符合附属文件前缀，但没匹配到任何笔记，原地未动。",
+    "noProperties": "「${note}」没有 frontmatter 属性，模板也没有字段，没有可对比的东西。",
+    "nothingApplied": "没有改动。",
+    "applied": "更新了 ${count} 个属性。",
+    "unbound": "已解除 ${count} 个 source 关系。",
+    "templateMissing": "找不到模板「${path}」（组：${group}），本次用内置字段。",
+    "templaterSkipped": "跳过了模板里的 ${count} 段 Templater 代码（本插件不执行它）。"
+  },
+  "unbind": {
+    "title": "解绑资源",
+    "subtitle": "选择要从「${note}」的 source 中移除的资源。只修改 source，不改标题、正文或文件。",
+    "confirm": "确认解绑"
+  },
+  "relations": {
+    "title": "资源关系",
+    "currentNote": "当前笔记",
+    "empty": "打开带 source 的笔记或已绑定资源后，这里会列出关系。",
+    "missing": "文件不存在或链接无法解析",
+    "unbind": "解绑这个资源",
+    "openFailed": "无法打开这个资源。"
+  },
+  "deletion": {
+    "title": "确认联动删除",
+    "origin": "已删除：${path}。取消会保留剩余文件。",
+    "legend": "− 红色：移入废纸篓，或从 source 移除",
+    "shared": "灰色资源保留：仍被其他笔记的 source 引用。",
+    "confirm": "执行联动变化",
+    "changed": "文件或关系已变化，联动删除已停止。",
+    "complete": "已执行 ${count} 项联动变化。",
+    "failed": "联动删除遇到错误后停止，请检查剩余文件和废纸篓。"
+  },
+  "organizer": {
+    "previewTitle": "确认附件整理",
+    "previewSubtitle": "${changes} 个移动或重命名；${managed} 个由映射组接管，${unmatched} 个未匹配。",
+    "confirm": "确认并执行",
+    "nothingFound": "没有找到附件。",
+    "onlyManaged": "${count} 个附件由映射组接管，通用规则未处理。",
+    "protectedNoMatch": "「${file}」位于映射组「${group}」的保护目录，但不匹配该组设置的后缀或文件夹层级。",
+    "nothingToChange": "没有匹配的改动。",
+    "changedSincePreview": "文件状态已变化，本次未执行。",
+    "complete": "已整理 ${count} 个附件。",
+    "failed": "整理失败；已尝试恢复原路径。"
+  },
+  "backfill": {
+    "nothing": "${group}：没有找到受监听的附件。",
+    "nothingToChange": "没有待执行的改动。已有 source 关系或已整理的文件都会跳过。",
+    "previewTitle": "确认批量改动",
+    "previewSubtitle": "将处理 ${items} 个资源，共 ${changes} 处改动。下面是确认后的文件夹样子；确认前不会移动或写入任何文件。",
+    "confirm": "确认并执行",
+    "legend": {
+      "removed": "− 红色：从旧位置移出（不是删除文件）",
+      "added": "+ 绿色：新位置、新笔记或新增属性"
+    },
+    "starting": "正在执行 ${total} 个已确认的资源改动…",
+    "progress": "${processed}/${total} —— 已处理 ${created}，失败或状态变化 ${skipped}",
+    "complete": "批量操作完成：已处理 ${created} 个，失败或状态已变化 ${skipped} 个。"
+  },
+  "upgrade": {
+    "nothing": "${group}：这一组还没有笔记。",
+    "starting": "${group}：开始检查 ${total} 篇笔记…",
+    "progress": "${processed}/${total} —— 已更新 ${notesUpdated} 篇，补了 ${propertiesAdded} 个属性",
+    "complete": "${group}：更新了 ${notesUpdated} 篇笔记，补了 ${propertiesAdded} 个属性。只填空的，没碰任何已有内容。"
+  },
+  "refresh": {
+    "title": "重新抽取元数据",
+    "subtitle": "为「${note}」逐行二选一，没选中的行原样不动。",
+    "noChanges": "抽取结果和笔记一致，没有可选的差异。",
+    "keepAll": "全选当前值",
+    "takeAll": "全选抽取值",
+    "apply": "应用选中项",
+    "emptyValue": "（空）",
+    "columns": {
+      "property": "属性",
+      "current": "当前值",
+      "incoming": "抽取值"
+    }
+  },
+  "settings": {
+    "deletion": {
+      "title": "联动删除",
+      "resourceToNote": "删除最后一个 source 资源后删除笔记",
+      "noteToResources": "删除笔记后删除未共享的 source 资源",
+      "confirm": "联动删除前显示变化预览",
+      "confirmDesc": "仅控制插件联动删除。关闭后自动执行。",
+      "nativeNoteToResources": "删除笔记后清理附件",
+      "nativeHandled": "由 Obsidian 原生处理（${mode}）。",
+      "nativeUnknown": "原生设置暂不可读，已暂停插件此方向。",
+      "nativeMode": { "ask": "每次询问", "always": "始终" }
+    },
+    "tabs": {
+      "general": "通用",
+      "mapping": "字段映射",
+      "rules": "附件规则"
+    },
+    "sections": {
+      "general": "通用",
+      "mapping": "字段映射（全局只有这一份）",
+      "groups": "映射组"
+    },
+    "language": {
+      "name": "界面语言",
+      "auto": "跟随 Obsidian"
+    },
+    "mapping": {
+      "desc": "来源 → 属性。留空不写；source 固定。支持模糊匹配。",
+      "unmapped": "不映射"
+    },
+    "rules": {
+      "title": "通用附件规则",
+      "desc": "只处理映射组目录之外的附件；从上到下取第一条匹配。",
+      "empty": "暂无通用规则。",
+      "add": "新增规则",
+      "defaultName": "规则 ${index}",
+      "moveUp": "提高优先级",
+      "moveDown": "降低优先级",
+      "remove": "删除规则",
+      "removeConfirm": "删除规则「${name}」？",
+      "catchAllWarning": "这条规则会匹配所有组外附件，后面的规则不会执行。",
+      "fields": {
+        "name": "规则名",
+        "enabled": "启用",
+        "order": "优先级",
+        "sourceFolders": "原始文件夹",
+        "sourceFoldersDesc": "逗号分隔；留空不限。支持模糊选择。",
+        "includeSubfolders": "包含子文件夹",
+        "excludedFolders": "排除文件夹",
+        "extensions": "后缀",
+        "extensionsDesc": "同一栏是或；不同条件之间是且。留空不限。",
+        "excludedExtensions": "排除后缀",
+        "destinationFolder": "目标文件夹",
+        "destinationFolderDesc": "留空保留原文件夹。",
+        "nameTemplate": "附件文件名",
+        "nameTemplateDesc": "扩展名自动保留。支持 {{basename}}、{{parent}}、{{note}}、{{index}}。"
+      }
+    },
+    "kinds": {
+      "vault": "来自库和文件本身",
+      "pdf": "来自 PDF 自带的元数据",
+      "lookup": "来自联网查询（DOI / ISBN）"
+    },
+    "groups": {
+      "desc": "每组配置布局、路径、模板和命名。",
+      "add": "新增组",
+      "newName": "新建组",
+      "empty": "还没有映射组。新增一个才会开始建笔记。"
+    },
+    "group": {
+      "name": "组名",
+      "remove": "删除这一组",
+      "removeConfirm": "删除组「${name}」？已经建好的笔记不会动。",
+      "sections": {
+        "paths": "路径与文件",
+        "naming": "命名与链接",
+        "automation": "自动化行为",
+        "actions": "操作"
+      },
+      "layout": {
+        "name": "布局",
+        "sidecar": "镜像 sidecar（附件原地不动，笔记单独建）",
+        "folder": "文件夹（附件和笔记共用一个条目文件夹）",
+        "desc": {
+          "sidecar": "资源不移动，笔记建在另一目录。",
+          "folder": "使用一个集合根目录，只接管选中的精确层级。"
+        }
+      },
+      "createNoteFile": {
+        "name": "为新附件建笔记",
+        "desc": "关闭后不创建或维护笔记；0 级仍会整理文件夹。"
+      },
+      "auxiliaryPrefix": {
+        "name": "附属文件前缀（可多个）",
+        "desc": "逗号分隔。匹配后移入同一条目并追加 source。",
+        "placeholder": "例如 cn_, zh_, slides_"
+      },
+      "resourceFolder": {
+        "name": "资源文件夹",
+        "desc": "分离模式的资源根目录。"
+      },
+      "noteFolder": {
+        "name": "笔记文件夹",
+        "desc": "分离模式的笔记根目录。"
+      },
+      "collectionFolder": {
+        "name": "资源集合文件夹",
+        "desc": "聚合模式的共同根目录。"
+      },
+      "attachmentDepth": {
+        "name": "待整理附件所在层级",
+        "desc": "0 是根目录，1 是下一层。已有对应条目文件夹就复用，否则在这一层建立。"
+      },
+      "includeSubfolders": {
+        "name": "包含更深子级",
+        "desc": "同时处理所选层级以下的所有子级。"
+      },
+      "extensionMode": {
+        "name": "后缀筛选方式",
+        "allowlist": "白名单",
+        "blocklist": "黑名单"
+      },
+      "extensions": {
+        "name": "监听的扩展名",
+        "excludedName": "排除的扩展名",
+        "desc": "逗号分隔；留空不处理。Markdown 始终排除。",
+        "blocklistDesc": "逗号分隔；留空处理全部附件。Markdown 始终排除。"
+      },
+      "template": {
+        "name": "模板文件",
+        "desc": "按模板 frontmatter 建字段；留空用内置模板。",
+        "placeholder": "99_assets/template/tmp_paper.md",
+        "builtin": "内置字段：source / title / author / created / updated",
+        "missing": "找不到这个文件。",
+        "keys": "模板字段：${keys}",
+        "noKeys": "模板没有 frontmatter。"
+      },
+      "mirror": {
+        "name": "镜像子文件夹",
+        "desc": "在笔记目录中保留资源层级。"
+      },
+      "noteName": {
+        "name": "笔记文件名",
+        "desc": "支持 {{basename}}、{{name}}、{{ext}}、{{year}}、{{title}}。"
+      },
+      "linkTemplate": {
+        "name": "source 链接格式",
+        "desc": "写入 source 的格式，默认 [[{{name}}]]。"
+      },
+      "embed": {
+        "name": "在正文嵌入附件",
+        "desc": "在正文末尾嵌入资源。"
+      },
+      "autoCreate": {
+        "name": {
+          "sidecar": "附件新增时自动建笔记",
+          "folder": "附件新增时自动整理成文件夹"
+        },
+        "desc": {
+          "sidecar": "关闭后仅手动创建。",
+          "folder": "关闭后仅手动整理根目录文件。"
+        }
+      },
+      "syncUpdated": {
+        "name": "同步「更新时间」属性",
+        "desc": "资源变化时刷新已有属性。"
+      },
+      "pdfExtraction": {
+        "name": "读取 PDF 元数据",
+        "desc": "读取标题、作者、关键词等。"
+      },
+      "doiLookup": {
+        "name": "联网查 DOI / ISBN",
+        "desc": "通过 CrossRef 或 Open Library 查询。"
+      },
+      "sanitize": {
+        "name": "清洗列表值",
+        "desc": "移除标签不支持的字符。"
+      },
+      "backfill": {
+        "name": "补齐缺失的笔记",
+        "desc": "预览后批量补齐。",
+        "run": "执行"
+      },
+      "upgrade": {
+        "name": "对齐所有笔记到当前模板",
+        "desc": "只补模板要求但尚不存在的属性。",
+        "run": "执行"
+      }
+    }
+  },
+  "sources": {
+    "path": { "name": "文件路径", "desc": "库内完整路径。" },
+    "fileName": { "name": "文件名", "desc": "带扩展名的文件名。" },
+    "fileType": { "name": "文件类型", "desc": "不带点的扩展名。" },
+    "fileSize": { "name": "文件大小", "desc": "字节数。" },
+    "fileCreated": { "name": "创建时间", "desc": "文件创建日期。" },
+    "fileUpdated": { "name": "修改时间", "desc": "文件修改日期。" },
+    "fileNameYear": { "name": "年份（文件名）", "desc": "从「作者 - 年份 - 标题」解析。" },
+    "fileNameTitle": { "name": "标题（文件名）", "desc": "从文件名解析；失败则用完整名称。" },
+    "pdfTitle": { "name": "标题", "desc": "PDF 标题；失败则用文件名。" },
+    "pdfAuthor": { "name": "作者", "desc": "PDF 的 author 字段。" },
+    "pdfSubject": { "name": "主题", "desc": "PDF 的 subject 字段。" },
+    "pdfKeywords": { "name": "关键词", "desc": "PDF 的 keywords，写成列表。" },
+    "pdfCreated": { "name": "PDF 创建日期", "desc": "PDF 内部日期。" },
+    "pdfModified": { "name": "PDF 修改日期", "desc": "PDF 内部日期。" },
+    "pdfCreator": { "name": "PDF creator", "desc": "原始创建程序。" },
+    "pdfProducer": { "name": "PDF producer", "desc": "PDF 生成程序。" },
+    "pdfPages": { "name": "页数", "desc": "总页数。" },
+    "doi": { "name": "DOI", "desc": "文件中的 DOI。" },
+    "isbn": { "name": "ISBN", "desc": "文件中的 ISBN。" },
+    "lookupTitle": { "name": "标题（联网）", "desc": "联网查询的标题。" },
+    "lookupAuthor": { "name": "作者（联网）", "desc": "联网查询的作者。" },
+    "lookupYear": { "name": "年份（联网）", "desc": "联网查询的年份。" }
+  }
+}

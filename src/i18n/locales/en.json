@@ -1,0 +1,319 @@
+{
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "commands": {
+    "openPair": "Open pair: side by side, attachment left, note right (created if missing)",
+    "refreshMetadata": "Refresh metadata (compare and choose)",
+    "unbindSource": "Unbind current resource",
+    "openRelationsPanel": "Open resource relations panel",
+    "backfill": "Create missing notes for all groups",
+    "organizeActiveNoteAttachments": "Organize attachments for the active note",
+    "processActiveAttachment": "Process the active attachment",
+    "organizeNoteAttachments": "Organize this note's attachments…",
+    "organizeAttachment": "Process this attachment…",
+    "organizeFolder": "Organize this folder…",
+    "organizeFolderRecursive": "Organize this folder and subfolders…"
+  },
+  "notices": {
+    "noGroup": "\"${file}\" does not belong to any mapping group.",
+    "noAttachment": "No attachment found for \"${file}\".",
+    "noNote": "Group \"${group}\" has note creation turned off — nothing to refresh.",
+    "noteReady": "Note ready: ${note}",
+    "noteBlocked": "A different note already occupies that path for \"${file}\".",
+    "auxiliaryMatched": "\"${file}\" matched \"${note}\" as an auxiliary file and was moved into its folder.",
+    "auxiliaryUnmatched": "\"${file}\" has the auxiliary prefix but matched no note — left where it is.",
+    "noProperties": "\"${note}\" has no frontmatter properties and the template has no keys either — nothing to compare.",
+    "nothingApplied": "Nothing changed.",
+    "applied": "Updated ${count} property/properties.",
+    "unbound": "Removed ${count} source relation(s).",
+    "templateMissing": "Template \"${path}\" not found (group ${group}); used the built-in fields.",
+    "templaterSkipped": "Skipped ${count} Templater block(s) in the template — this plugin does not run them."
+  },
+  "unbind": {
+    "title": "Unbind resource",
+    "subtitle": "Select the resources to remove from the source of \"${note}\". This changes only source, never the title, body, or files.",
+    "confirm": "Confirm unbind"
+  },
+  "relations": {
+    "title": "Resource relations",
+    "currentNote": "Current note",
+    "empty": "Open a note with source links or one of its bound resources to see relations here.",
+    "missing": "File is missing or the link cannot be resolved",
+    "unbind": "Unbind this resource",
+    "openFailed": "Could not open this resource."
+  },
+  "deletion": {
+    "title": "Confirm linked deletion",
+    "origin": "Already deleted: ${path}. Cancel keeps the remaining files.",
+    "legend": "− Red: move to trash or remove from source",
+    "shared": "Gray resources remain: other notes reference them in source.",
+    "confirm": "Apply linked changes",
+    "changed": "Files or relations changed; linked deletion stopped.",
+    "complete": "Applied ${count} linked change(s).",
+    "failed": "Linked deletion stopped after an error. Check the remaining files and trash."
+  },
+  "organizer": {
+    "previewTitle": "Confirm attachment organization",
+    "previewSubtitle": "${changes} move(s) or rename(s); ${managed} owned by mapping groups, ${unmatched} unmatched.",
+    "confirm": "Confirm and apply",
+    "nothingFound": "No attachments found.",
+    "onlyManaged": "${count} attachment(s) are owned by mapping groups; generic rules skipped them.",
+    "protectedNoMatch": "\"${file}\" is inside mapping group \"${group}\", but its extension or folder depth is not handled by that group.",
+    "nothingToChange": "No matching changes.",
+    "changedSincePreview": "Files changed after preview; nothing was applied.",
+    "complete": "Organized ${count} attachment(s).",
+    "failed": "Organization failed; original paths were restored where possible."
+  },
+  "backfill": {
+    "nothing": "${group}: no watched attachments found.",
+    "nothingToChange": "There are no pending changes. Resources with a source relation or an existing item folder are skipped.",
+    "previewTitle": "Confirm batch changes",
+    "previewSubtitle": "${items} resource(s), ${changes} change(s). The tree below shows the result after confirmation; nothing is moved or written before then.",
+    "confirm": "Confirm and apply",
+    "legend": {
+      "removed": "− Red: leaves the old location (the file is not deleted)",
+      "added": "+ Green: new location, note, or property"
+    },
+    "starting": "Applying ${total} confirmed resource change(s)…",
+    "progress": "${processed}/${total} — ${created} processed, ${skipped} failed or changed",
+    "complete": "Batch complete: ${created} processed, ${skipped} failed or changed since preview."
+  },
+  "upgrade": {
+    "nothing": "${group}: no notes yet.",
+    "starting": "${group}: checking ${total} note(s)…",
+    "progress": "${processed}/${total} — ${notesUpdated} updated, ${propertiesAdded} properties added",
+    "complete": "${group}: updated ${notesUpdated} note(s), added ${propertiesAdded} propert(y/ies). Only filled what was empty — nothing already there was touched."
+  },
+  "refresh": {
+    "title": "Refresh metadata",
+    "subtitle": "Pick one side per property for \"${note}\". Unselected rows stay as they are.",
+    "noChanges": "The extracted metadata matches the note. Nothing to choose.",
+    "keepAll": "Keep all current",
+    "takeAll": "Take all extracted",
+    "apply": "Apply selected",
+    "emptyValue": "(empty)",
+    "columns": {
+      "property": "Property",
+      "current": "Current value",
+      "incoming": "Extracted value"
+    }
+  },
+  "settings": {
+    "deletion": {
+      "title": "Linked deletion",
+      "resourceToNote": "Delete note when its last source resource is deleted",
+      "noteToResources": "Delete unshared source resources when a note is deleted",
+      "confirm": "Show change preview before linked deletion",
+      "confirmDesc": "Applies to plugin-managed deletion. Off: apply automatically.",
+      "nativeNoteToResources": "Clean up attachments when a note is deleted",
+      "nativeHandled": "Handled by Obsidian (${mode}).",
+      "nativeUnknown": "Native setting unavailable; plugin deletion is paused.",
+      "nativeMode": { "ask": "Ask each time", "always": "Always" }
+    },
+    "tabs": {
+      "general": "General",
+      "mapping": "Field mapping",
+      "rules": "Attachment rules"
+    },
+    "sections": {
+      "general": "General",
+      "mapping": "Field mapping (one table for the whole vault)",
+      "groups": "Mapping groups"
+    },
+    "language": {
+      "name": "Interface language",
+      "auto": "Follow Obsidian"
+    },
+    "mapping": {
+      "desc": "Source → property. Empty skips it; source is fixed. Fuzzy matching is supported.",
+      "unmapped": "not mapped"
+    },
+    "rules": {
+      "title": "Generic attachment rules",
+      "desc": "Only handles attachments outside mapping-group roots; the first match wins.",
+      "empty": "No generic rules yet.",
+      "add": "Add rule",
+      "defaultName": "Rule ${index}",
+      "moveUp": "Raise priority",
+      "moveDown": "Lower priority",
+      "remove": "Delete rule",
+      "removeConfirm": "Delete the rule \"${name}\"?",
+      "catchAllWarning": "This rule matches every unmanaged attachment; later rules cannot run.",
+      "fields": {
+        "name": "Rule name",
+        "enabled": "Enabled",
+        "order": "Priority",
+        "sourceFolders": "Source folders",
+        "sourceFoldersDesc": "Comma separated; empty means any. Fuzzy suggestions are available.",
+        "includeSubfolders": "Include subfolders",
+        "excludedFolders": "Excluded folders",
+        "extensions": "Extensions",
+        "extensionsDesc": "Values in one field use OR; populated fields use AND. Empty means any.",
+        "excludedExtensions": "Excluded extensions",
+        "destinationFolder": "Destination folder",
+        "destinationFolderDesc": "Empty keeps the current folder.",
+        "nameTemplate": "Attachment filename",
+        "nameTemplateDesc": "The extension is preserved. Supports {{basename}}, {{parent}}, {{note}}, and {{index}}."
+      }
+    },
+    "kinds": {
+      "vault": "From the vault and the file itself",
+      "pdf": "From the PDF's own metadata",
+      "lookup": "From an online lookup (DOI / ISBN)"
+    },
+    "groups": {
+      "desc": "Each group defines its layout, paths, template, and naming.",
+      "add": "Add group",
+      "newName": "New group",
+      "empty": "No groups yet. Add one to start mapping attachments to notes."
+    },
+    "group": {
+      "name": "Group name",
+      "remove": "Delete this group",
+      "removeConfirm": "Delete the group \"${name}\"? Notes already created stay where they are.",
+      "sections": {
+        "paths": "Paths & files",
+        "naming": "Naming & links",
+        "automation": "Automation",
+        "actions": "Actions"
+      },
+      "layout": {
+        "name": "Layout",
+        "sidecar": "Sidecar (attachment stays put, note is separate)",
+        "folder": "Folder (resource and note share one item folder)",
+        "desc": {
+          "sidecar": "Resources stay put; notes use another folder.",
+          "folder": "Uses one collection root and handles the selected exact depth."
+        }
+      },
+      "createNoteFile": {
+        "name": "Create a note for new attachments",
+        "desc": "Off: do not create or maintain a note; depth 0 still organizes the folder."
+      },
+      "auxiliaryPrefix": {
+        "name": "Auxiliary file prefixes",
+        "desc": "Comma separated. Matches join the same item and source list.",
+        "placeholder": "For example: cn_, zh_, slides_"
+      },
+      "resourceFolder": {
+        "name": "Resource folder",
+        "desc": "Resource root for sidecar mode."
+      },
+      "noteFolder": {
+        "name": "Note folder",
+        "desc": "Note root for sidecar mode."
+      },
+      "collectionFolder": {
+        "name": "Resource collection folder",
+        "desc": "Shared root for the folder layout."
+      },
+      "attachmentDepth": {
+        "name": "Loose attachment depth",
+        "desc": "0 is the root, 1 is one level down. A matching item folder is reused; otherwise one is created here."
+      },
+      "includeSubfolders": {
+        "name": "Include deeper subfolders",
+        "desc": "Include all levels below the selected depth."
+      },
+      "extensionMode": {
+        "name": "Extension filter",
+        "allowlist": "Allowlist",
+        "blocklist": "Blocklist"
+      },
+      "extensions": {
+        "name": "Watched extensions",
+        "excludedName": "Excluded extensions",
+        "desc": "Comma separated; empty watches nothing. Markdown is always excluded.",
+        "blocklistDesc": "Comma separated; empty watches all attachments. Markdown is always excluded."
+      },
+      "template": {
+        "name": "Template file",
+        "desc": "Uses template frontmatter; empty uses the built-in template.",
+        "placeholder": "Templates/paper.md",
+        "builtin": "Built-in fields: source / title / author / created / updated",
+        "missing": "File not found.",
+        "keys": "Template keys: ${keys}",
+        "noKeys": "Template has no frontmatter."
+      },
+      "mirror": {
+        "name": "Mirror subfolders",
+        "desc": "Keep resource folders under the note root."
+      },
+      "noteName": {
+        "name": "Note name",
+        "desc": "Supports {{basename}}, {{name}}, {{ext}}, {{year}}, and {{title}}."
+      },
+      "linkTemplate": {
+        "name": "source link format",
+        "desc": "Format written to source. Default: [[{{name}}]]."
+      },
+      "embed": {
+        "name": "Embed the attachment",
+        "desc": "Embed the resource at the end of the note."
+      },
+      "autoCreate": {
+        "name": {
+          "sidecar": "Create a note when an attachment is added",
+          "folder": "Fold new attachments into a folder automatically"
+        },
+        "desc": {
+          "sidecar": "Off: create only through commands.",
+          "folder": "Off: organize root files only through commands."
+        }
+      },
+      "syncUpdated": {
+        "name": "Keep the updated property in sync",
+        "desc": "Refresh an existing property when the resource changes."
+      },
+      "pdfExtraction": {
+        "name": "Read PDF metadata",
+        "desc": "Read title, author, keywords, and more."
+      },
+      "doiLookup": {
+        "name": "Look up DOI / ISBN online",
+        "desc": "Query CrossRef or Open Library."
+      },
+      "sanitize": {
+        "name": "Sanitize list values",
+        "desc": "Remove unsupported tag characters."
+      },
+      "backfill": {
+        "name": "Create missing notes",
+        "desc": "Preview, then create missing notes in bulk.",
+        "run": "Run"
+      },
+      "upgrade": {
+        "name": "Align all notes to the current template",
+        "desc": "Add only template properties that do not exist yet.",
+        "run": "Run"
+      }
+    }
+  },
+  "sources": {
+    "path": { "name": "File path", "desc": "Full vault path." },
+    "fileName": { "name": "File name", "desc": "File name with extension." },
+    "fileType": { "name": "File type", "desc": "Extension without the dot." },
+    "fileSize": { "name": "File size", "desc": "Size in bytes." },
+    "fileCreated": { "name": "Created", "desc": "File creation date." },
+    "fileUpdated": { "name": "Updated", "desc": "File modification date." },
+    "fileNameYear": { "name": "Year (from file name)", "desc": "Parsed from Author - Year - Title." },
+    "fileNameTitle": { "name": "Title (from file name)", "desc": "Parsed from the name; falls back to the full name." },
+    "pdfTitle": { "name": "Title", "desc": "PDF title; falls back to the file name." },
+    "pdfAuthor": { "name": "Author", "desc": "PDF author field." },
+    "pdfSubject": { "name": "Subject", "desc": "PDF subject field." },
+    "pdfKeywords": { "name": "Keywords", "desc": "PDF keywords, written as a list." },
+    "pdfCreated": { "name": "PDF created", "desc": "Internal PDF date." },
+    "pdfModified": { "name": "PDF modified", "desc": "Internal PDF date." },
+    "pdfCreator": { "name": "PDF creator", "desc": "Original creation app." },
+    "pdfProducer": { "name": "PDF producer", "desc": "PDF writing app." },
+    "pdfPages": { "name": "Pages", "desc": "Page count." },
+    "doi": { "name": "DOI", "desc": "DOI found in the file." },
+    "isbn": { "name": "ISBN", "desc": "ISBN found in the file." },
+    "lookupTitle": { "name": "Title (online)", "desc": "Title from an online lookup." },
+    "lookupAuthor": { "name": "Author (online)", "desc": "Authors from an online lookup." },
+    "lookupYear": { "name": "Year (online)", "desc": "Year from an online lookup." }
+  }
+}
